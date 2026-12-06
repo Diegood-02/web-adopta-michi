@@ -110,6 +110,30 @@
                         </div>
                   </div>
             </section>
+            <section aria-labelledby="titulo-bienvenida" class="bloque crema-suave bienvenida-bloque" id="bienvenida">
+                  <div class="contenedor">
+                        <div class="titulo-centro">
+                              <span class="pre-titulo">🐾 BIENVENIDA</span>
+                              <h2 id="titulo-bienvenida">Hola, somos Tu Michi</h2>
+                              <p>Un mensaje breve para conocernos. Puedes apagar los maullidos cuando quieras.</p>
+                        </div>
+                        <article class="multimedia-tarjeta bienvenida-tarjeta">
+                              <div class="multimedia-marco bienvenida-marco">
+                                    <video controls playsinline preload="metadata" aria-label="Video de bienvenida de Tu Michi Adopción">
+                                          <source src="media/bienvenida.mp4" type="video/mp4">
+                                    </video>
+                              </div>
+                              <div class="multimedia-contenido">
+                                    <span class="pre-titulo">♥ MENSAJE DEL REFUGIO</span>
+                                    <h3>Bienvenida a Tu Michi Adopción</h3>
+                                    <p>Mira el video y conoce cómo funciona el refugio. Cada vez que regreses a esta pestaña, uno de nuestros michis te saludará con un maullido.</p>
+                                    <div class="acciones-bienvenida">
+                                          <button class="btn btn-outline" id="toggle-sonido" type="button" aria-pressed="true">🔊 Maullidos: activados</button>
+                                    </div>
+                              </div>
+                        </article>
+                  </div>
+            </section>
             <section class="bloque lila-suave">
                   <div class="contenedor">
                         <div class="titulo-centro"><span class="pre-titulo">♥ ADOPTAR ES AMAR</span>
@@ -270,7 +294,7 @@
       </footer>
       <div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div>
       <script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script><script defer="" src="js/supabase-config.js"></script><script defer="" src="js/db.js"></script><script defer="" src="js/datos.js"></script>
-      <script defer="" src="js/app.js"></script>
+      <script defer="" src="js/app.js"></script><script defer src="js/sonidos-michi.js"></script>
       <script defer="" src="js/animaciones.js"></script>
       <script defer src="js/asistente-michi.js"></script>
 
