@@ -1110,14 +1110,16 @@ body[data-pagina="nosotros"] .recorrido-contenido-grid {
     margin-top: 10px;
 }
 
-/* Ondas animadas en la página de inicio */
-body[data-pagina="index"] main>section {
+/* Ondas animadas entre secciones (todas las páginas).
+   Cada onda toma el color de la sección que viene después. */
+main>section {
     --alto-onda: clamp(30px, 4vw, 52px);
+    --color-onda: #fffaf6;
     position: relative;
     overflow: hidden;
 }
 
-body[data-pagina="index"] main>section::after {
+main>section::after {
     --forma-onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q300 -12 600 40 T1200 40 V80 H0 Z'/%3E%3C/svg%3E");
     content: "";
     position: absolute;
@@ -1132,32 +1134,20 @@ body[data-pagina="index"] main>section::after {
     animation: desplazar-ondas 22s linear infinite;
 }
 
-body[data-pagina="index"] main>section:nth-of-type(even)::after {
+main>section:nth-of-type(even)::after {
     animation-direction: reverse;
 }
 
-/* Cada onda usa el color del bloque que viene después. */
-#carrusel-inicio {
-    --color-onda: #f5e6fb;
-}
-
-main>.lila-suave {
-    --color-onda: #fff9f5;
-}
-
-#michi-en-movimiento {
-    --color-onda: #fff9f2;
-}
-
-#huellas-hogar {
+main>section:has(+ section.crema-suave) {
     --color-onda: #fff3e9;
 }
 
-main>.crema-suave {
-    --color-onda: var(--fondo, #fffaf6);
+main>section:has(+ section.lila-suave) {
+    --color-onda: #f5e6fb;
 }
 
-body[data-pagina="index"] main>section:last-of-type {
+/* La última sección de cada página da al pie de página (oscuro). */
+main>section:last-of-type {
     --color-onda: #3b2c3a;
 }
 
@@ -1180,7 +1170,7 @@ body[data-pagina="index"] main>section:last-of-type {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body[data-pagina="index"] main>section::after {
+    main>section::after {
         animation: none;
     }
 }
@@ -1192,6 +1182,15 @@ body[data-pagina="veterinarias"] .pagina-intro.compacta {
 
 body[data-pagina="veterinarias"] main>.bloque {
     padding-block: 34px;
+}
+
+/* Espacio al pie para que la onda animada no tape el texto */
+body[data-pagina="veterinarias"] .pagina-intro.compacta {
+    padding-bottom: calc(var(--alto-onda) + 12px);
+}
+
+body[data-pagina="veterinarias"] main>.bloque {
+    padding-bottom: calc(var(--alto-onda) + 12px);
 }
 
 body[data-pagina="veterinarias"] :is(.nota-demo, .filtros) {
@@ -1366,4 +1365,41 @@ body:has(.michi-lanzador[aria-expanded="true"]) .aviso-flotante {
 }
 .form-tarjeta #acceso-aviso[data-tipo="error"] {
     border-left-color: #c0392b;
+}
+
+/* Bienvenida con video (inicio) */
+.bienvenida-bloque .bienvenida-tarjeta {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.bienvenida-bloque .bienvenida-marco {
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.bienvenida-bloque .bienvenida-marco video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #171317;
+}
+
+.bienvenida-bloque .acciones-bienvenida {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Botón para activar los maullidos (aparece hasta el primer toque en la página) */
+.aviso-flotante-michi {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 219;
+    padding: 8px 16px;
+    border-radius: 999px;
 }
